@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Leaf Shinobis</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🔥 Leaf Shinobis</h1>
+                <p>Elite Student Portal</p>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="students.html" class="nav-link">Students</a>
+                <a href="grades.html" class="nav-link">Grades</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="hero-section">
+                <h2>Shinobi Academy Students</h2>
+                <p>Meet our talented shinobis and their achievements</p>
+            </div>
+
+            <div id="studentResult"></div>
+            
+            <div class="students-grid" id="studentsGrid" style="display: none;">
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+
+
+
+        function loadStudentFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const studentId = urlParams.get('id');
+            
+            if (!studentId) {
+                document.getElementById('studentResult').innerHTML = '<p style="color: rgba(255,255,255,0.6); text-align: center; padding: 2rem;">No student selected</p>';
+                return;
+            }
+            
+            const student = studentData[parseInt(studentId)];
+            
+            if (student) {
+                let profileHTML = `
+                    <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px; border: 1px solid rgba(255,255,255,0.2);">
+                        <h3 style="color: #feca57; margin-bottom: 1.5rem; text-align: center;">${student.name}</h3>
+                        <div class="info-row">
+                            <span class="info-label">Class:</span>
+                            <span class="info-value">${student.class}</span>
+                        </div>
+                        <div style="margin: 1.5rem 0;">
+                            <h4 style="color: #fff; margin-bottom: 1rem;">Subject Marks</h4>
+                            <div class="info-row">
+                                <span class="info-label">Physics:</span>
+                                <span class="info-value">${student.physics}/100</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Mathematics:</span>
+                                <span class="info-value">${student.mathematics}/100</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Chemistry:</span>
+                                <span class="info-value">${student.chemistry}/100</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Biology:</span>
+                                <span class="info-value">${student.biology}/100</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">English:</span>
+                                <span class="info-value">${student.english}/100</span>
+                            </div>
+                        </div>
+                        <div class="info-row" style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem;">
+                            <span class="info-label">Total:</span>
+                            <span class="info-value" style="font-weight: bold;">${student.total}/500</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Rank:</span>
+                            <span class="info-value" style="color: #feca57; font-weight: bold;">#${student.rank}</span>
+                        </div>
+                `;
+                
+                if (student.special) {
+                    const decoded = atob(student.special);
+                    const finalFlag = atob(decoded);
+                    profileHTML += `
+                        <div class="info-row" style="border-top: 2px solid #feca57; margin-top: 1rem; padding-top: 1rem;">
+                            <span class="info-label">🏆 Special Achievement:</span>
+                            <span class="info-value" style="color: #feca57; font-weight: bold; font-size: 1.2rem;">${finalFlag}</span>
+                        </div>
+                    `;
+                }
+                
+                profileHTML += '</div>';
+                document.getElementById('studentResult').innerHTML = profileHTML;
+            } else {
+                document.getElementById('studentResult').innerHTML = '<p style="color: #ff6b6b; text-align: center; padding: 2rem;">Student not found</p>';
+            }
+        }
+        
+        function loadStudentsList() {
+            const studentsGrid = document.getElementById('studentsGrid');
+            let html = '';
+            
+            for (let i = 1; i <= 50; i++) {
+                const student = studentData[i];
+                html += `
+                    <div class="student-card" onclick="viewStudent(${i})">
+                        <h4>${student.name}</h4>
+                        <p>Class: ${student.class}</p>
+                    </div>
+                `;
+            }
+            
+            studentsGrid.innerHTML = html;
+            studentsGrid.style.display = 'grid';
+        }
+        
+        function viewStudent(id) {
+            window.location.href = `students.html?id=${id}`;
+        }
+        
+
+        window.onload = function() {
+            initStudents();
+            const urlParams = new URLSearchParams(window.location.search);
+            const studentId = urlParams.get('id');
+            
+            if (studentId) {
+                loadStudentFromURL();
+            } else {
+                loadStudentsList();
+            }
+        };
+    </script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

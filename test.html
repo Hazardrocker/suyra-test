@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Flag</title>
+</head>
+<body>
+    <h1>Flag Test</h1>
+    <div id="result"></div>
+    
+    <script src="script.js"></script>
+    <script>
+        initStudents();
+        const student = studentData[609];
+        
+        if (student && student.special) {
+            const decoded = atob(student.special);
+            const finalFlag = atob(decoded);
+            document.getElementById('result').innerHTML = `
+                <p>Student: ${student.name}</p>
+                <p>Class: ${student.class}</p>
+                <p>Special: ${student.special}</p>
+                <p>First decode: ${decoded}</p>
+                <p><strong>FLAG: ${finalFlag}</strong></p>
+            `;
+        } else {
+            document.getElementById('result').innerHTML = '<p>No student 609 found</p>';
+        }
+    </script>
+</body>
+</html>
